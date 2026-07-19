@@ -12,7 +12,7 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
-const getUserByID = `-- name: GetUserByID :one
+const getUserProfileByID = `-- name: GetUserProfileByID :one
 SELECT
     id,
     username,
@@ -26,7 +26,7 @@ SELECT
 FROM users WHERE id = $1 LIMIT 1
 `
 
-type GetUserByIDRow struct {
+type GetUserProfileByIDRow struct {
 	ID          uuid.UUID          `db:"id" json:"id"`
 	Username    string             `db:"username" json:"username"`
 	Email       string             `db:"email" json:"email"`
@@ -38,9 +38,9 @@ type GetUserByIDRow struct {
 	CreatedAt   pgtype.Timestamptz `db:"created_at" json:"created_at"`
 }
 
-func (q *Queries) GetUserByID(ctx context.Context, id uuid.UUID) (GetUserByIDRow, error) {
-	row := q.db.QueryRow(ctx, getUserByID, id)
-	var i GetUserByIDRow
+func (q *Queries) GetUserProfileByID(ctx context.Context, id uuid.UUID) (GetUserProfileByIDRow, error) {
+	row := q.db.QueryRow(ctx, getUserProfileByID, id)
+	var i GetUserProfileByIDRow
 	err := row.Scan(
 		&i.ID,
 		&i.Username,

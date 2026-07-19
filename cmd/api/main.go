@@ -8,6 +8,7 @@ import (
 	"github.com/Abhishek031-bit/go-chat-app/internal/middleware"
 	"github.com/bytedance/sonic"
 	"github.com/gofiber/fiber/v3"
+	"github.com/gofiber/fiber/v3/middleware/logger"
 	"github.com/joho/godotenv"
 )
 
@@ -28,6 +29,7 @@ func main() {
 		JSONDecoder:  sonic.Unmarshal,
 		ErrorHandler: middleware.ErrorHandler,
 	})
+	fiberApp.Use(logger.New())
 	application.RegisterRoutes(fiberApp)
 	log.Fatal(fiberApp.Listen(":" + cfg.AppPort))
 }

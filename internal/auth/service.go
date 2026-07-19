@@ -53,7 +53,7 @@ func (s *Service) Register(ctx context.Context, req RegisterRequest) (*AuthRespo
 		return nil, err
 	}
 
-	return &AuthResponse{Token: token}, nil
+	return &AuthResponse{Token: token, User: user}, nil
 }
 
 func (s *Service) Login(ctx context.Context, req LoginRequest) (*AuthResponse, error) {
@@ -77,5 +77,5 @@ func (s *Service) Login(ctx context.Context, req LoginRequest) (*AuthResponse, e
 		return nil, err
 	}
 
-	return &AuthResponse{Token: token}, nil
+	return &AuthResponse{Token: token, User: user}, nil
 }

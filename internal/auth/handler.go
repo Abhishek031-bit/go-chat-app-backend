@@ -26,7 +26,7 @@ func (h *Handler) Register(c fiber.Ctx) error {
 	if err != nil {
 		return fiber.NewError(fiber.StatusInternalServerError, err.Error())
 	}
-	return c.Status(fiber.StatusCreated).JSON(response.Success(resp))
+	return c.Status(fiber.StatusCreated).JSON(response.Success(AuthResponse{Token: resp.Token, User: resp.User}))
 }
 
 func (h *Handler) Login(c fiber.Ctx) error {
@@ -38,5 +38,5 @@ func (h *Handler) Login(c fiber.Ctx) error {
 	if err != nil {
 		return fiber.NewError(fiber.StatusInternalServerError, err.Error())
 	}
-	return c.JSON(response.Success(resp))
+	return c.JSON(response.Success(AuthResponse{Token: resp.Token, User: resp.User}))
 }

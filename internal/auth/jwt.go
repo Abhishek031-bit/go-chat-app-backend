@@ -30,6 +30,7 @@ func (j *JWTManager) Generate(userID uuid.UUID) (string, error) {
 
 func (j *JWTManager) Parse(tokenString string) (*jwt.RegisteredClaims, error) {
 	token, err := jwt.ParseWithClaims(tokenString, &jwt.RegisteredClaims{}, func(token *jwt.Token) (any, error) {
+		println(j.Secret)
 		return j.Secret, nil
 	})
 	if err != nil {

@@ -1,3 +1,6 @@
 .env
 go.sum
 go.mod
+tmp/
+.air.toml
+*.exe
